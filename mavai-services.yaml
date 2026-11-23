@@ -1,0 +1,23 @@
+# imagenette-labeller: a language model given a job, declared entirely here - no code.
+# What the service IS (provider, model, prompt, knobs) lives in this file and is
+# fingerprinted into every baseline; where it RUNS lives in the environment (.env):
+#   export MAVAI_LLM_API_KEY=...    (or ANTHROPIC_API_KEY); no endpoint needed for Anthropic
+# Load them before any run:  set -a; source .env; set +a
+format: mavai-services/1
+services:
+  imagenette-labeller:
+    type: language-model
+    configuration:                 # the baseline - what `test` and `measure` run
+      provider: anthropic          # endpoint is built in (api.anthropic.com); only the key is needed
+      model: claude-haiku-5-5      # the model id as given; confirm in the Console whether a dated id
+                                   # exists - a floating alias can silently become a different population
+      thinking: none               # no extended reasoning: a fixed factor of this population
+      # max-tokens: not set, so the format's default of 4096 applies
+      capabilities: [image-input]  # needed so the images are sent to the model
+      # temperature: not set, so the gateway's default applies (it is part of the experiment's identity;
+      # write a value here to fix it)
+      system-prompt: >
+        You are an image classifier. The image shows exactly one of these objects:
+        tench, English springer, cassette player, chain saw, church, French horn,
+        garbage truck, gas pump, golf ball, parachute. Reply with only the matching
+        label from that list, in lower case, and nothing else.

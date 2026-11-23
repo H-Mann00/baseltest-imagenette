@@ -1,0 +1,49 @@
+# Imagenette labeller: a language model is shown one photo and must name the object.
+# The service is defined in mavai-services.yaml; this file is the claim made about it.
+#
+#   uv run basel check imagenette-labeller.yaml      -> validate only (no model call, no cost)
+#   uv run basel test  imagenette-labeller.yaml      -> verdict (n = 5 under intent: smoke)
+#
+# Load the environment first:  set -a; source .env; set +a
+#
+# ONE POPULATION: every input is a photo of one of the ten Imagenette classes, drawn from
+# the val split. Do not mix in other kinds of image or question.
+format: mavai-contract/1
+contract: labeller-names-the-imagenette-object
+service: imagenette-labeller
+intent: smoke                        # first wiring check only (n = 5); drop it for a sized run
+
+roots:
+  imagenette: ../imagenette2-160     # the dataset stays where it is
+
+criteria:
+  - name: answer-is-the-correct-label
+    threshold: 0.80                  # a first guess to be replaced by a stated or measured bar
+    postconditions:
+      # The reply must be exactly ONE of the ten labels, so a reply listing every label
+      # cannot pass. Each input's expected: below adds the right answer for that image.
+      - matches: '^(tench|english springer|cassette player|chain saw|church|french horn|garbage truck|gas pump|golf ball|parachute)$'
+
+inputs:
+  # One photo per class, interleaved across classes. Labels come from the folder names
+  # (the uncorrupted noisy_labels_0 column of the dataset's CSV agrees).
+  - input:
+      - image: "@imagenette/val/n01440764/ILSVRC2012_val_00009111.JPEG"
+    expected:
+      - equals-ci: "tench"
+  - input:
+      - image: "@imagenette/val/n02102040/ILSVRC2012_val_00004650.JPEG"
+    expected:
+      - equals-ci: "english springer"
+  - input:
+      - image: "@imagenette/val/n02979186/ILSVRC2012_val_00008651.JPEG"
+    expected:
+      - equals-ci: "cassette player"
+  - input:
+      - image: "@imagenette/val/n03000684/ILSVRC2012_val_00004262.JPEG"
+    expected:
+      - equals-ci: "chain saw"
+  - input:
+      - image: "@imagenette/val/n03028079/ILSVRC2012_val_00003351.JPEG"
+    expected:
+      - equals-ci: "church"
