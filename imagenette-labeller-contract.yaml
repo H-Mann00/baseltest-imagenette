@@ -1,0 +1,538 @@
+# Imagenette labeller: a language model is shown one photo and must name the main object
+# with a single everyday noun. The service is defined in mavai-services.yaml; this file is
+# the claim made about it.
+#
+#   uv run basel check   imagenette-labeller-contract.yaml                      -> validate only (no model call, no cost)
+#   uv run basel explore imagenette-labeller-contract.yaml --samples-per-config 20
+#                                                                               -> one artefact per model in the services grid
+#   uv run basel measure imagenette-labeller-contract.yaml --samples 100        -> record a baseline (one pass over the 100 inputs)
+#
+# Load the environment first:  set -a; source .env; set +a
+#
+# ONE POPULATION: 100 photos from the ten Imagenette classes (val split), 10 per class, drawn
+# with random seed 42 and interleaved across classes, so the first 20 inputs hold exactly two
+# per class. `explore` at 20 samples per configuration therefore sees the first 20; those 20
+# are also part of the 100 that `measure` uses (disclose this). Do not sort or reorder the
+# inputs: they cycle in list order.
+#
+# THE ANSWER KEY is part of the instrument, fixed before any run: each image carries the set
+# of nouns accepted for its class (lenient tier; an optional plural is allowed). "trumpet" is
+# deliberately NOT accepted for a French horn, "person"/"man" are not accepted for a tench
+# (the prompt asks for the main object), while "building" (church) and "vehicle" (garbage
+# truck) are accepted. Labels come from the folder names; the uncorrupted noisy_labels_0
+# column of the dataset's CSV agrees.
+format: mavai-contract/1
+contract: labeller-names-the-main-object
+service: imagenette-labeller
+
+roots:
+  imagenette: ../imagenette2-160     # the dataset stays where it is
+
+criteria:
+  - name: answer-names-the-object
+    # No threshold: the pass rate is to be measured, not asserted. Each input's expected:
+    # below adds the accepted nouns for that image.
+    postconditions:
+      - matches: '^[a-z]+$'          # exactly one lower-case word, no punctuation
+
+inputs:
+  # tench
+  - input:
+      - image: "@imagenette/val/n01440764/n01440764_8052.JPEG"
+    expected:
+      - matches: '^(fish|tench)(es|s)?$'
+  # English springer
+  - input:
+      - image: "@imagenette/val/n02102040/n02102040_750.JPEG"
+    expected:
+      - matches: '^(dog|puppy|spaniel|springer)(es|s)?$'
+  # cassette player
+  - input:
+      - image: "@imagenette/val/n02979186/n02979186_16192.JPEG"
+    expected:
+      - matches: '^(radio|stereo|player|recorder|boombox|cassette|tape)(es|s)?$'
+  # chain saw
+  - input:
+      - image: "@imagenette/val/n03000684/n03000684_292.JPEG"
+    expected:
+      - matches: '^(saw|chainsaw)(es|s)?$'
+  # church
+  - input:
+      - image: "@imagenette/val/n03028079/n03028079_9082.JPEG"
+    expected:
+      - matches: '^(church|cathedral|chapel|building)(es|s)?$'
+  # French horn
+  - input:
+      - image: "@imagenette/val/n03394916/n03394916_13492.JPEG"
+    expected:
+      - matches: '^(horn|instrument)(es|s)?$'
+  # garbage truck
+  - input:
+      - image: "@imagenette/val/n03417042/n03417042_6662.JPEG"
+    expected:
+      - matches: '^(truck|lorry|vehicle)(es|s)?$'
+  # gas pump
+  - input:
+      - image: "@imagenette/val/n03425413/n03425413_12270.JPEG"
+    expected:
+      - matches: '^(pump|dispenser|station)(es|s)?$'
+  # golf ball
+  - input:
+      - image: "@imagenette/val/n03445777/n03445777_3301.JPEG"
+    expected:
+      - matches: '^(ball|golfball)(es|s)?$'
+  # parachute
+  - input:
+      - image: "@imagenette/val/n03888257/n03888257_16542.JPEG"
+    expected:
+      - matches: '^(parachute|chute|canopy)(es|s)?$'
+  # tench
+  - input:
+      - image: "@imagenette/val/n01440764/n01440764_11650.JPEG"
+    expected:
+      - matches: '^(fish|tench)(es|s)?$'
+  # English springer
+  - input:
+      - image: "@imagenette/val/n02102040/n02102040_8330.JPEG"
+    expected:
+      - matches: '^(dog|puppy|spaniel|springer)(es|s)?$'
+  # cassette player
+  - input:
+      - image: "@imagenette/val/n02979186/n02979186_3620.JPEG"
+    expected:
+      - matches: '^(radio|stereo|player|recorder|boombox|cassette|tape)(es|s)?$'
+  # chain saw
+  - input:
+      - image: "@imagenette/val/n03000684/n03000684_5230.JPEG"
+    expected:
+      - matches: '^(saw|chainsaw)(es|s)?$'
+  # church
+  - input:
+      - image: "@imagenette/val/n03028079/n03028079_26202.JPEG"
+    expected:
+      - matches: '^(church|cathedral|chapel|building)(es|s)?$'
+  # French horn
+  - input:
+      - image: "@imagenette/val/n03394916/n03394916_6742.JPEG"
+    expected:
+      - matches: '^(horn|instrument)(es|s)?$'
+  # garbage truck
+  - input:
+      - image: "@imagenette/val/n03417042/n03417042_27630.JPEG"
+    expected:
+      - matches: '^(truck|lorry|vehicle)(es|s)?$'
+  # gas pump
+  - input:
+      - image: "@imagenette/val/n03425413/n03425413_14672.JPEG"
+    expected:
+      - matches: '^(pump|dispenser|station)(es|s)?$'
+  # golf ball
+  - input:
+      - image: "@imagenette/val/n03445777/n03445777_15880.JPEG"
+    expected:
+      - matches: '^(ball|golfball)(es|s)?$'
+  # parachute
+  - input:
+      - image: "@imagenette/val/n03888257/n03888257_41091.JPEG"
+    expected:
+      - matches: '^(parachute|chute|canopy)(es|s)?$'
+  # tench
+  - input:
+      - image: "@imagenette/val/n01440764/n01440764_10110.JPEG"
+    expected:
+      - matches: '^(fish|tench)(es|s)?$'
+  # English springer
+  - input:
+      - image: "@imagenette/val/n02102040/n02102040_620.JPEG"
+    expected:
+      - matches: '^(dog|puppy|spaniel|springer)(es|s)?$'
+  # cassette player
+  - input:
+      - image: "@imagenette/val/n02979186/n02979186_6181.JPEG"
+    expected:
+      - matches: '^(radio|stereo|player|recorder|boombox|cassette|tape)(es|s)?$'
+  # chain saw
+  - input:
+      - image: "@imagenette/val/n03000684/n03000684_17261.JPEG"
+    expected:
+      - matches: '^(saw|chainsaw)(es|s)?$'
+  # church
+  - input:
+      - image: "@imagenette/val/n03028079/n03028079_12090.JPEG"
+    expected:
+      - matches: '^(church|cathedral|chapel|building)(es|s)?$'
+  # French horn
+  - input:
+      - image: "@imagenette/val/n03394916/n03394916_39102.JPEG"
+    expected:
+      - matches: '^(horn|instrument)(es|s)?$'
+  # garbage truck
+  - input:
+      - image: "@imagenette/val/n03417042/n03417042_5852.JPEG"
+    expected:
+      - matches: '^(truck|lorry|vehicle)(es|s)?$'
+  # gas pump
+  - input:
+      - image: "@imagenette/val/n03425413/n03425413_12951.JPEG"
+    expected:
+      - matches: '^(pump|dispenser|station)(es|s)?$'
+  # golf ball
+  - input:
+      - image: "@imagenette/val/n03445777/n03445777_7991.JPEG"
+    expected:
+      - matches: '^(ball|golfball)(es|s)?$'
+  # parachute
+  - input:
+      - image: "@imagenette/val/n03888257/n03888257_850.JPEG"
+    expected:
+      - matches: '^(parachute|chute|canopy)(es|s)?$'
+  # tench
+  - input:
+      - image: "@imagenette/val/n01440764/n01440764_9780.JPEG"
+    expected:
+      - matches: '^(fish|tench)(es|s)?$'
+  # English springer
+  - input:
+      - image: "@imagenette/val/n02102040/n02102040_1300.JPEG"
+    expected:
+      - matches: '^(dog|puppy|spaniel|springer)(es|s)?$'
+  # cassette player
+  - input:
+      - image: "@imagenette/val/n02979186/n02979186_10151.JPEG"
+    expected:
+      - matches: '^(radio|stereo|player|recorder|boombox|cassette|tape)(es|s)?$'
+  # chain saw
+  - input:
+      - image: "@imagenette/val/n03000684/ILSVRC2012_val_00011951.JPEG"
+    expected:
+      - matches: '^(saw|chainsaw)(es|s)?$'
+  # church
+  - input:
+      - image: "@imagenette/val/n03028079/n03028079_113001.JPEG"
+    expected:
+      - matches: '^(church|cathedral|chapel|building)(es|s)?$'
+  # French horn
+  - input:
+      - image: "@imagenette/val/n03394916/n03394916_44000.JPEG"
+    expected:
+      - matches: '^(horn|instrument)(es|s)?$'
+  # garbage truck
+  - input:
+      - image: "@imagenette/val/n03417042/n03417042_17862.JPEG"
+    expected:
+      - matches: '^(truck|lorry|vehicle)(es|s)?$'
+  # gas pump
+  - input:
+      - image: "@imagenette/val/n03425413/n03425413_17210.JPEG"
+    expected:
+      - matches: '^(pump|dispenser|station)(es|s)?$'
+  # golf ball
+  - input:
+      - image: "@imagenette/val/n03445777/n03445777_1971.JPEG"
+    expected:
+      - matches: '^(ball|golfball)(es|s)?$'
+  # parachute
+  - input:
+      - image: "@imagenette/val/n03888257/n03888257_19921.JPEG"
+    expected:
+      - matches: '^(parachute|chute|canopy)(es|s)?$'
+  # tench
+  - input:
+      - image: "@imagenette/val/n01440764/n01440764_17050.JPEG"
+    expected:
+      - matches: '^(fish|tench)(es|s)?$'
+  # English springer
+  - input:
+      - image: "@imagenette/val/n02102040/n02102040_6630.JPEG"
+    expected:
+      - matches: '^(dog|puppy|spaniel|springer)(es|s)?$'
+  # cassette player
+  - input:
+      - image: "@imagenette/val/n02979186/n02979186_5392.JPEG"
+    expected:
+      - matches: '^(radio|stereo|player|recorder|boombox|cassette|tape)(es|s)?$'
+  # chain saw
+  - input:
+      - image: "@imagenette/val/n03000684/n03000684_14502.JPEG"
+    expected:
+      - matches: '^(saw|chainsaw)(es|s)?$'
+  # church
+  - input:
+      - image: "@imagenette/val/n03028079/n03028079_27980.JPEG"
+    expected:
+      - matches: '^(church|cathedral|chapel|building)(es|s)?$'
+  # French horn
+  - input:
+      - image: "@imagenette/val/n03394916/n03394916_26102.JPEG"
+    expected:
+      - matches: '^(horn|instrument)(es|s)?$'
+  # garbage truck
+  - input:
+      - image: "@imagenette/val/n03417042/n03417042_8690.JPEG"
+    expected:
+      - matches: '^(truck|lorry|vehicle)(es|s)?$'
+  # gas pump
+  - input:
+      - image: "@imagenette/val/n03425413/n03425413_15291.JPEG"
+    expected:
+      - matches: '^(pump|dispenser|station)(es|s)?$'
+  # golf ball
+  - input:
+      - image: "@imagenette/val/n03445777/n03445777_8681.JPEG"
+    expected:
+      - matches: '^(ball|golfball)(es|s)?$'
+  # parachute
+  - input:
+      - image: "@imagenette/val/n03888257/n03888257_15840.JPEG"
+    expected:
+      - matches: '^(parachute|chute|canopy)(es|s)?$'
+  # tench
+  - input:
+      - image: "@imagenette/val/n01440764/n01440764_14771.JPEG"
+    expected:
+      - matches: '^(fish|tench)(es|s)?$'
+  # English springer
+  - input:
+      - image: "@imagenette/val/n02102040/n02102040_4701.JPEG"
+    expected:
+      - matches: '^(dog|puppy|spaniel|springer)(es|s)?$'
+  # cassette player
+  - input:
+      - image: "@imagenette/val/n02979186/n02979186_15382.JPEG"
+    expected:
+      - matches: '^(radio|stereo|player|recorder|boombox|cassette|tape)(es|s)?$'
+  # chain saw
+  - input:
+      - image: "@imagenette/val/n03000684/n03000684_8220.JPEG"
+    expected:
+      - matches: '^(saw|chainsaw)(es|s)?$'
+  # church
+  - input:
+      - image: "@imagenette/val/n03028079/n03028079_11591.JPEG"
+    expected:
+      - matches: '^(church|cathedral|chapel|building)(es|s)?$'
+  # French horn
+  - input:
+      - image: "@imagenette/val/n03394916/n03394916_36662.JPEG"
+    expected:
+      - matches: '^(horn|instrument)(es|s)?$'
+  # garbage truck
+  - input:
+      - image: "@imagenette/val/n03417042/n03417042_11031.JPEG"
+    expected:
+      - matches: '^(truck|lorry|vehicle)(es|s)?$'
+  # gas pump
+  - input:
+      - image: "@imagenette/val/n03425413/n03425413_19131.JPEG"
+    expected:
+      - matches: '^(pump|dispenser|station)(es|s)?$'
+  # golf ball
+  - input:
+      - image: "@imagenette/val/n03445777/n03445777_832.JPEG"
+    expected:
+      - matches: '^(ball|golfball)(es|s)?$'
+  # parachute
+  - input:
+      - image: "@imagenette/val/n03888257/n03888257_34632.JPEG"
+    expected:
+      - matches: '^(parachute|chute|canopy)(es|s)?$'
+  # tench
+  - input:
+      - image: "@imagenette/val/n01440764/n01440764_14232.JPEG"
+    expected:
+      - matches: '^(fish|tench)(es|s)?$'
+  # English springer
+  - input:
+      - image: "@imagenette/val/n02102040/n02102040_1022.JPEG"
+    expected:
+      - matches: '^(dog|puppy|spaniel|springer)(es|s)?$'
+  # cassette player
+  - input:
+      - image: "@imagenette/val/n02979186/n02979186_8122.JPEG"
+    expected:
+      - matches: '^(radio|stereo|player|recorder|boombox|cassette|tape)(es|s)?$'
+  # chain saw
+  - input:
+      - image: "@imagenette/val/n03000684/n03000684_26780.JPEG"
+    expected:
+      - matches: '^(saw|chainsaw)(es|s)?$'
+  # church
+  - input:
+      - image: "@imagenette/val/n03028079/n03028079_26852.JPEG"
+    expected:
+      - matches: '^(church|cathedral|chapel|building)(es|s)?$'
+  # French horn
+  - input:
+      - image: "@imagenette/val/n03394916/n03394916_20281.JPEG"
+    expected:
+      - matches: '^(horn|instrument)(es|s)?$'
+  # garbage truck
+  - input:
+      - image: "@imagenette/val/n03417042/n03417042_10402.JPEG"
+    expected:
+      - matches: '^(truck|lorry|vehicle)(es|s)?$'
+  # gas pump
+  - input:
+      - image: "@imagenette/val/n03425413/n03425413_27052.JPEG"
+    expected:
+      - matches: '^(pump|dispenser|station)(es|s)?$'
+  # golf ball
+  - input:
+      - image: "@imagenette/val/n03445777/n03445777_7630.JPEG"
+    expected:
+      - matches: '^(ball|golfball)(es|s)?$'
+  # parachute
+  - input:
+      - image: "@imagenette/val/n03888257/n03888257_30412.JPEG"
+    expected:
+      - matches: '^(parachute|chute|canopy)(es|s)?$'
+  # tench
+  - input:
+      - image: "@imagenette/val/n01440764/n01440764_12131.JPEG"
+    expected:
+      - matches: '^(fish|tench)(es|s)?$'
+  # English springer
+  - input:
+      - image: "@imagenette/val/n02102040/n02102040_1011.JPEG"
+    expected:
+      - matches: '^(dog|puppy|spaniel|springer)(es|s)?$'
+  # cassette player
+  - input:
+      - image: "@imagenette/val/n02979186/n02979186_4852.JPEG"
+    expected:
+      - matches: '^(radio|stereo|player|recorder|boombox|cassette|tape)(es|s)?$'
+  # chain saw
+  - input:
+      - image: "@imagenette/val/n03000684/n03000684_1970.JPEG"
+    expected:
+      - matches: '^(saw|chainsaw)(es|s)?$'
+  # church
+  - input:
+      - image: "@imagenette/val/n03028079/n03028079_26371.JPEG"
+    expected:
+      - matches: '^(church|cathedral|chapel|building)(es|s)?$'
+  # French horn
+  - input:
+      - image: "@imagenette/val/n03394916/n03394916_45042.JPEG"
+    expected:
+      - matches: '^(horn|instrument)(es|s)?$'
+  # garbage truck
+  - input:
+      - image: "@imagenette/val/n03417042/n03417042_751.JPEG"
+    expected:
+      - matches: '^(truck|lorry|vehicle)(es|s)?$'
+  # gas pump
+  - input:
+      - image: "@imagenette/val/n03425413/n03425413_16992.JPEG"
+    expected:
+      - matches: '^(pump|dispenser|station)(es|s)?$'
+  # golf ball
+  - input:
+      - image: "@imagenette/val/n03445777/n03445777_10862.JPEG"
+    expected:
+      - matches: '^(ball|golfball)(es|s)?$'
+  # parachute
+  - input:
+      - image: "@imagenette/val/n03888257/n03888257_21651.JPEG"
+    expected:
+      - matches: '^(parachute|chute|canopy)(es|s)?$'
+  # tench
+  - input:
+      - image: "@imagenette/val/n01440764/n01440764_9720.JPEG"
+    expected:
+      - matches: '^(fish|tench)(es|s)?$'
+  # English springer
+  - input:
+      - image: "@imagenette/val/n02102040/n02102040_1310.JPEG"
+    expected:
+      - matches: '^(dog|puppy|spaniel|springer)(es|s)?$'
+  # cassette player
+  - input:
+      - image: "@imagenette/val/n02979186/n02979186_2552.JPEG"
+    expected:
+      - matches: '^(radio|stereo|player|recorder|boombox|cassette|tape)(es|s)?$'
+  # chain saw
+  - input:
+      - image: "@imagenette/val/n03000684/n03000684_14351.JPEG"
+    expected:
+      - matches: '^(saw|chainsaw)(es|s)?$'
+  # church
+  - input:
+      - image: "@imagenette/val/n03028079/n03028079_5401.JPEG"
+    expected:
+      - matches: '^(church|cathedral|chapel|building)(es|s)?$'
+  # French horn
+  - input:
+      - image: "@imagenette/val/n03394916/n03394916_33352.JPEG"
+    expected:
+      - matches: '^(horn|instrument)(es|s)?$'
+  # garbage truck
+  - input:
+      - image: "@imagenette/val/n03417042/n03417042_18981.JPEG"
+    expected:
+      - matches: '^(truck|lorry|vehicle)(es|s)?$'
+  # gas pump
+  - input:
+      - image: "@imagenette/val/n03425413/n03425413_13751.JPEG"
+    expected:
+      - matches: '^(pump|dispenser|station)(es|s)?$'
+  # golf ball
+  - input:
+      - image: "@imagenette/val/n03445777/n03445777_7001.JPEG"
+    expected:
+      - matches: '^(ball|golfball)(es|s)?$'
+  # parachute
+  - input:
+      - image: "@imagenette/val/n03888257/n03888257_6250.JPEG"
+    expected:
+      - matches: '^(parachute|chute|canopy)(es|s)?$'
+  # tench
+  - input:
+      - image: "@imagenette/val/n01440764/n01440764_11420.JPEG"
+    expected:
+      - matches: '^(fish|tench)(es|s)?$'
+  # English springer
+  - input:
+      - image: "@imagenette/val/n02102040/n02102040_2702.JPEG"
+    expected:
+      - matches: '^(dog|puppy|spaniel|springer)(es|s)?$'
+  # cassette player
+  - input:
+      - image: "@imagenette/val/n02979186/n02979186_15931.JPEG"
+    expected:
+      - matches: '^(radio|stereo|player|recorder|boombox|cassette|tape)(es|s)?$'
+  # chain saw
+  - input:
+      - image: "@imagenette/val/n03000684/n03000684_16092.JPEG"
+    expected:
+      - matches: '^(saw|chainsaw)(es|s)?$'
+  # church
+  - input:
+      - image: "@imagenette/val/n03028079/n03028079_1922.JPEG"
+    expected:
+      - matches: '^(church|cathedral|chapel|building)(es|s)?$'
+  # French horn
+  - input:
+      - image: "@imagenette/val/n03394916/n03394916_50730.JPEG"
+    expected:
+      - matches: '^(horn|instrument)(es|s)?$'
+  # garbage truck
+  - input:
+      - image: "@imagenette/val/n03417042/n03417042_2170.JPEG"
+    expected:
+      - matches: '^(truck|lorry|vehicle)(es|s)?$'
+  # gas pump
+  - input:
+      - image: "@imagenette/val/n03425413/n03425413_17060.JPEG"
+    expected:
+      - matches: '^(pump|dispenser|station)(es|s)?$'
+  # golf ball
+  - input:
+      - image: "@imagenette/val/n03445777/n03445777_7442.JPEG"
+    expected:
+      - matches: '^(ball|golfball)(es|s)?$'
+  # parachute
+  - input:
+      - image: "@imagenette/val/n03888257/n03888257_72982.JPEG"
+    expected:
+      - matches: '^(parachute|chute|canopy)(es|s)?$'

@@ -3,21 +3,30 @@
 # fingerprinted into every baseline; where it RUNS lives in the environment (.env):
 #   export MAVAI_LLM_API_KEY=...    (or ANTHROPIC_API_KEY); no endpoint needed for Anthropic
 # Load them before any run:  set -a; source .env; set +a
+#
+#   uv run basel explore imagenette-labeller-contract.yaml --samples-per-config 20
+#       -> one descriptive artefact per model below (triage, no verdicts)
+#   uv run basel measure imagenette-labeller-contract.yaml --samples 100
+#       -> a baseline for the configuration in `configuration:` below
 format: mavai-services/1
 services:
   imagenette-labeller:
     type: language-model
-    configuration:                 # the baseline - what `test` and `measure` run
+    configuration:                 # the baseline - what `measure` runs
       provider: anthropic          # endpoint is built in (api.anthropic.com); only the key is needed
       model: claude-haiku-5-5      # the model id as given; confirm in the Console whether a dated id
                                    # exists - a floating alias can silently become a different population
       thinking: none               # no extended reasoning: a fixed factor of this population
-      # max-tokens: not set, so the format's default of 4096 applies
       capabilities: [image-input]  # needed so the images are sent to the model
-      # temperature: not set, so the gateway's default applies (it is part of the experiment's identity;
-      # write a value here to fix it)
+      # max-tokens: not set, so the format's default of 4096 applies
+      # temperature: not set, so the provider's default applies (it is part of the experiment's
+      # identity; write a value here to fix it)
       system-prompt: >
-        You are an image classifier. The image shows exactly one of these objects:
-        tench, English springer, cassette player, chain saw, church, French horn,
-        garbage truck, gas pump, golf ball, parachute. Reply with only the matching
-        label from that list, in lower case, and nothing else.
+        You are an image classifier. Name the main object in the image with a single
+        lower-case English noun, at the level an ordinary person would use in everyday
+        speech: the general kind of thing, not a breed, species, brand or model.
+        For example: a photo of a sedan -> car; a tabby -> cat; an oak -> tree.
+        Reply with that one word only: no article, no punctuation.
+    explorations:                  # each entry declares ONLY its deviation from the baseline above
+      - model: claude-sonnet-5-5   # same prompt, same settings, a different model
+      - model: claude-opus-5-5
