@@ -6,7 +6,7 @@ acceptable answer when asked to name the main object in a photo?
 The photos come from [Imagenette](https://github.com/fastai/imagenette) (ten easy ImageNet
 classes). The service, the claim and the answer key are written as declarative files and
 run with [baseltest](https://mavai.org/projects/baseltest/), the Python framework of the
-mavai family. Each call is treated as one pass-or-fail trial, and the framework reports
+mavai® family. Each call is treated as one pass-or-fail trial, and the framework reports
 pass rates, latency and a baseline. This repository holds everything needed to repeat the
 runs and the reports they produced.
 
