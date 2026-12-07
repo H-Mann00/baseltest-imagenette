@@ -126,8 +126,13 @@ uv run mavai explore _baseltest/explorations-20/labeller-names-the-main-object -
 
 Expect your results to differ a little from the ones above, because the model answers
 are not deterministic. For example, an earlier 20-sample Haiku run also scored 18 / 20 but
-missed different images (inputs 3 and 5, against 5 and 7 in the committed report). The
-variation between runs is part of what the project measures. The model ids are undated
+missed different images (inputs 3 and 5, against 5 and 7 in the committed report). That
+earlier run was made on 2 December 2026 at 21:48 (CET): see its
+[HTML report](explore-report-haiku-earlier.html) (rendered later from the saved output) and
+[raw output](raw/explore-haiku-earlier.yaml). The HTML report does not show the model's
+answers. They are in the YAML (input 3: `"man"`, input 5: `"trombone"`).
+
+The variation between runs is part of what the project measures. The model ids are undated
 aliases, so a provider can change what they point to: a later run may not reproduce these
 numbers exactly. If a dated id is available, pin it in `mavai-services.yaml`.
 

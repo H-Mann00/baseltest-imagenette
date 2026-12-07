@@ -1,0 +1,892 @@
+schemaVersion: "mavai-explore-1"
+serviceContractId: "labeller-names-the-main-object"
+configuration: "model-claude-haiku-5-5"
+baseConfiguration: true
+generatedAt: "2026-12-02T20:48:33.837097+00:00"
+factors:
+  "system-prompt": "You are an image classifier. Name the main object in the image with a single lower-case English noun, at the level an ordinary person would use in everyday speech: the general kind of thing, not a breed, species, brand or model. For example: a photo of a sedan -> car; a tabby -> cat; an oak -> tree. Reply with that one word only: no article, no punctuation.\n"
+  "provider": "anthropic"
+  "capabilities": "[\"image-input\"]"
+  "model": "claude-haiku-5-5"
+  "thinking": "none"
+  "max-tokens": 4096
+  "deadline-ms": 600000
+inputs:
+  - {"inputIndex": 0, "inputExcerpt": "n01440764_8052.JPEG"}
+  - {"inputIndex": 1, "inputExcerpt": "n02102040_750.JPEG"}
+  - {"inputIndex": 2, "inputExcerpt": "n02979186_16192.JPEG"}
+  - {"inputIndex": 3, "inputExcerpt": "n03000684_292.JPEG"}
+  - {"inputIndex": 4, "inputExcerpt": "n03028079_9082.JPEG"}
+  - {"inputIndex": 5, "inputExcerpt": "n03394916_13492.JPEG"}
+  - {"inputIndex": 6, "inputExcerpt": "n03417042_6662.JPEG"}
+  - {"inputIndex": 7, "inputExcerpt": "n03425413_12270.JPEG"}
+  - {"inputIndex": 8, "inputExcerpt": "n03445777_3301.JPEG"}
+  - {"inputIndex": 9, "inputExcerpt": "n03888257_16542.JPEG"}
+  - {"inputIndex": 10, "inputExcerpt": "n01440764_11650.JPEG"}
+  - {"inputIndex": 11, "inputExcerpt": "n02102040_8330.JPEG"}
+  - {"inputIndex": 12, "inputExcerpt": "n02979186_3620.JPEG"}
+  - {"inputIndex": 13, "inputExcerpt": "n03000684_5230.JPEG"}
+  - {"inputIndex": 14, "inputExcerpt": "n03028079_26202.JPEG"}
+  - {"inputIndex": 15, "inputExcerpt": "n03394916_6742.JPEG"}
+  - {"inputIndex": 16, "inputExcerpt": "n03417042_27630.JPEG"}
+  - {"inputIndex": 17, "inputExcerpt": "n03425413_14672.JPEG"}
+  - {"inputIndex": 18, "inputExcerpt": "n03445777_15880.JPEG"}
+  - {"inputIndex": 19, "inputExcerpt": "n03888257_41091.JPEG"}
+  - {"inputIndex": 20, "inputExcerpt": "n01440764_10110.JPEG"}
+  - {"inputIndex": 21, "inputExcerpt": "n02102040_620.JPEG"}
+  - {"inputIndex": 22, "inputExcerpt": "n02979186_6181.JPEG"}
+  - {"inputIndex": 23, "inputExcerpt": "n03000684_17261.JPEG"}
+  - {"inputIndex": 24, "inputExcerpt": "n03028079_12090.JPEG"}
+  - {"inputIndex": 25, "inputExcerpt": "n03394916_39102.JPEG"}
+  - {"inputIndex": 26, "inputExcerpt": "n03417042_5852.JPEG"}
+  - {"inputIndex": 27, "inputExcerpt": "n03425413_12951.JPEG"}
+  - {"inputIndex": 28, "inputExcerpt": "n03445777_7991.JPEG"}
+  - {"inputIndex": 29, "inputExcerpt": "n03888257_850.JPEG"}
+  - {"inputIndex": 30, "inputExcerpt": "n01440764_9780.JPEG"}
+  - {"inputIndex": 31, "inputExcerpt": "n02102040_1300.JPEG"}
+  - {"inputIndex": 32, "inputExcerpt": "n02979186_10151.JPEG"}
+  - {"inputIndex": 33, "inputExcerpt": "ILSVRC2012_val_00011951.JPEG"}
+  - {"inputIndex": 34, "inputExcerpt": "n03028079_113001.JPEG"}
+  - {"inputIndex": 35, "inputExcerpt": "n03394916_44000.JPEG"}
+  - {"inputIndex": 36, "inputExcerpt": "n03417042_17862.JPEG"}
+  - {"inputIndex": 37, "inputExcerpt": "n03425413_17210.JPEG"}
+  - {"inputIndex": 38, "inputExcerpt": "n03445777_1971.JPEG"}
+  - {"inputIndex": 39, "inputExcerpt": "n03888257_19921.JPEG"}
+  - {"inputIndex": 40, "inputExcerpt": "n01440764_17050.JPEG"}
+  - {"inputIndex": 41, "inputExcerpt": "n02102040_6630.JPEG"}
+  - {"inputIndex": 42, "inputExcerpt": "n02979186_5392.JPEG"}
+  - {"inputIndex": 43, "inputExcerpt": "n03000684_14502.JPEG"}
+  - {"inputIndex": 44, "inputExcerpt": "n03028079_27980.JPEG"}
+  - {"inputIndex": 45, "inputExcerpt": "n03394916_26102.JPEG"}
+  - {"inputIndex": 46, "inputExcerpt": "n03417042_8690.JPEG"}
+  - {"inputIndex": 47, "inputExcerpt": "n03425413_15291.JPEG"}
+  - {"inputIndex": 48, "inputExcerpt": "n03445777_8681.JPEG"}
+  - {"inputIndex": 49, "inputExcerpt": "n03888257_15840.JPEG"}
+  - {"inputIndex": 50, "inputExcerpt": "n01440764_14771.JPEG"}
+  - {"inputIndex": 51, "inputExcerpt": "n02102040_4701.JPEG"}
+  - {"inputIndex": 52, "inputExcerpt": "n02979186_15382.JPEG"}
+  - {"inputIndex": 53, "inputExcerpt": "n03000684_8220.JPEG"}
+  - {"inputIndex": 54, "inputExcerpt": "n03028079_11591.JPEG"}
+  - {"inputIndex": 55, "inputExcerpt": "n03394916_36662.JPEG"}
+  - {"inputIndex": 56, "inputExcerpt": "n03417042_11031.JPEG"}
+  - {"inputIndex": 57, "inputExcerpt": "n03425413_19131.JPEG"}
+  - {"inputIndex": 58, "inputExcerpt": "n03445777_832.JPEG"}
+  - {"inputIndex": 59, "inputExcerpt": "n03888257_34632.JPEG"}
+  - {"inputIndex": 60, "inputExcerpt": "n01440764_14232.JPEG"}
+  - {"inputIndex": 61, "inputExcerpt": "n02102040_1022.JPEG"}
+  - {"inputIndex": 62, "inputExcerpt": "n02979186_8122.JPEG"}
+  - {"inputIndex": 63, "inputExcerpt": "n03000684_26780.JPEG"}
+  - {"inputIndex": 64, "inputExcerpt": "n03028079_26852.JPEG"}
+  - {"inputIndex": 65, "inputExcerpt": "n03394916_20281.JPEG"}
+  - {"inputIndex": 66, "inputExcerpt": "n03417042_10402.JPEG"}
+  - {"inputIndex": 67, "inputExcerpt": "n03425413_27052.JPEG"}
+  - {"inputIndex": 68, "inputExcerpt": "n03445777_7630.JPEG"}
+  - {"inputIndex": 69, "inputExcerpt": "n03888257_30412.JPEG"}
+  - {"inputIndex": 70, "inputExcerpt": "n01440764_12131.JPEG"}
+  - {"inputIndex": 71, "inputExcerpt": "n02102040_1011.JPEG"}
+  - {"inputIndex": 72, "inputExcerpt": "n02979186_4852.JPEG"}
+  - {"inputIndex": 73, "inputExcerpt": "n03000684_1970.JPEG"}
+  - {"inputIndex": 74, "inputExcerpt": "n03028079_26371.JPEG"}
+  - {"inputIndex": 75, "inputExcerpt": "n03394916_45042.JPEG"}
+  - {"inputIndex": 76, "inputExcerpt": "n03417042_751.JPEG"}
+  - {"inputIndex": 77, "inputExcerpt": "n03425413_16992.JPEG"}
+  - {"inputIndex": 78, "inputExcerpt": "n03445777_10862.JPEG"}
+  - {"inputIndex": 79, "inputExcerpt": "n03888257_21651.JPEG"}
+  - {"inputIndex": 80, "inputExcerpt": "n01440764_9720.JPEG"}
+  - {"inputIndex": 81, "inputExcerpt": "n02102040_1310.JPEG"}
+  - {"inputIndex": 82, "inputExcerpt": "n02979186_2552.JPEG"}
+  - {"inputIndex": 83, "inputExcerpt": "n03000684_14351.JPEG"}
+  - {"inputIndex": 84, "inputExcerpt": "n03028079_5401.JPEG"}
+  - {"inputIndex": 85, "inputExcerpt": "n03394916_33352.JPEG"}
+  - {"inputIndex": 86, "inputExcerpt": "n03417042_18981.JPEG"}
+  - {"inputIndex": 87, "inputExcerpt": "n03425413_13751.JPEG"}
+  - {"inputIndex": 88, "inputExcerpt": "n03445777_7001.JPEG"}
+  - {"inputIndex": 89, "inputExcerpt": "n03888257_6250.JPEG"}
+  - {"inputIndex": 90, "inputExcerpt": "n01440764_11420.JPEG"}
+  - {"inputIndex": 91, "inputExcerpt": "n02102040_2702.JPEG"}
+  - {"inputIndex": 92, "inputExcerpt": "n02979186_15931.JPEG"}
+  - {"inputIndex": 93, "inputExcerpt": "n03000684_16092.JPEG"}
+  - {"inputIndex": 94, "inputExcerpt": "n03028079_1922.JPEG"}
+  - {"inputIndex": 95, "inputExcerpt": "n03394916_50730.JPEG"}
+  - {"inputIndex": 96, "inputExcerpt": "n03417042_2170.JPEG"}
+  - {"inputIndex": 97, "inputExcerpt": "n03425413_17060.JPEG"}
+  - {"inputIndex": 98, "inputExcerpt": "n03445777_7442.JPEG"}
+  - {"inputIndex": 99, "inputExcerpt": "n03888257_72982.JPEG"}
+execution:
+  samplesPlanned: 20
+  samplesExecuted: 20
+  terminationReason: "COMPLETED"
+statistics:
+  observed: 0.900000
+  successes: 18
+  failures: 2
+  failureDistribution:
+    - condition: "matches /^(horn|instrument)(es|s)?$/ (input 5)"
+      kind: "evaluated"
+      inputIndex: 5
+      inputExcerpt: "n03394916_13492.JPEG"
+      count: 1
+    - condition: "matches /^(saw|chainsaw)(es|s)?$/ (input 3)"
+      kind: "evaluated"
+      inputIndex: 3
+      inputExcerpt: "n03000684_292.JPEG"
+      count: 1
+  criteria:
+    "answer-names-the-object":
+      observedPassRate: 0.900000
+      pass: 18
+      fail: 2
+      inconclusive: 0
+      standings:
+        rows:
+          - inputIndex: 0
+            check: "matches /^[a-z]+$/"
+            provenance: "criterion"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^[a-z]+$"
+            observed:
+              - excerpt: "fish"
+                count: 1
+                held: true
+          - inputIndex: 0
+            check: "matches /^(fish|tench)(es|s)?$/ (input 0)"
+            provenance: "input"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^(fish|tench)(es|s)?$"
+            observed:
+              - excerpt: "fish"
+                count: 1
+                held: true
+          - inputIndex: 1
+            check: "matches /^[a-z]+$/"
+            provenance: "criterion"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^[a-z]+$"
+            observed:
+              - excerpt: "dog"
+                count: 1
+                held: true
+          - inputIndex: 1
+            check: "matches /^(dog|puppy|spaniel|springer)(es|s)?$/ (input 1)"
+            provenance: "input"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^(dog|puppy|spaniel|springer)(es|s)?$"
+            observed:
+              - excerpt: "dog"
+                count: 1
+                held: true
+          - inputIndex: 2
+            check: "matches /^[a-z]+$/"
+            provenance: "criterion"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^[a-z]+$"
+            observed:
+              - excerpt: "radio"
+                count: 1
+                held: true
+          - inputIndex: 2
+            check: "matches /^(radio|stereo|player|recorder|boombox|cassette|tape)(es|s)?$/ (input 2)"
+            provenance: "input"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^(radio|stereo|player|recorder|boombox|cassette|tape)(es|s)?$"
+            observed:
+              - excerpt: "radio"
+                count: 1
+                held: true
+          - inputIndex: 3
+            check: "matches /^[a-z]+$/"
+            provenance: "criterion"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^[a-z]+$"
+            observed:
+              - excerpt: "man"
+                count: 1
+                held: true
+          - inputIndex: 3
+            check: "matches /^(saw|chainsaw)(es|s)?$/ (input 3)"
+            provenance: "input"
+            optional: false
+            passed: 0
+            failed: 1
+            skipped: 0
+            observedFraction: 0.000000
+            form: "matches"
+            expected: "^(saw|chainsaw)(es|s)?$"
+            observed:
+              - excerpt: "man"
+                count: 1
+                held: false
+          - inputIndex: 4
+            check: "matches /^[a-z]+$/"
+            provenance: "criterion"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^[a-z]+$"
+            observed:
+              - excerpt: "church"
+                count: 1
+                held: true
+          - inputIndex: 4
+            check: "matches /^(church|cathedral|chapel|building)(es|s)?$/ (input 4)"
+            provenance: "input"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^(church|cathedral|chapel|building)(es|s)?$"
+            observed:
+              - excerpt: "church"
+                count: 1
+                held: true
+          - inputIndex: 5
+            check: "matches /^[a-z]+$/"
+            provenance: "criterion"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^[a-z]+$"
+            observed:
+              - excerpt: "trombone"
+                count: 1
+                held: true
+          - inputIndex: 5
+            check: "matches /^(horn|instrument)(es|s)?$/ (input 5)"
+            provenance: "input"
+            optional: false
+            passed: 0
+            failed: 1
+            skipped: 0
+            observedFraction: 0.000000
+            form: "matches"
+            expected: "^(horn|instrument)(es|s)?$"
+            observed:
+              - excerpt: "trombone"
+                count: 1
+                held: false
+          - inputIndex: 6
+            check: "matches /^[a-z]+$/"
+            provenance: "criterion"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^[a-z]+$"
+            observed:
+              - excerpt: "truck"
+                count: 1
+                held: true
+          - inputIndex: 6
+            check: "matches /^(truck|lorry|vehicle)(es|s)?$/ (input 6)"
+            provenance: "input"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^(truck|lorry|vehicle)(es|s)?$"
+            observed:
+              - excerpt: "truck"
+                count: 1
+                held: true
+          - inputIndex: 7
+            check: "matches /^[a-z]+$/"
+            provenance: "criterion"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^[a-z]+$"
+            observed:
+              - excerpt: "pump"
+                count: 1
+                held: true
+          - inputIndex: 7
+            check: "matches /^(pump|dispenser|station)(es|s)?$/ (input 7)"
+            provenance: "input"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^(pump|dispenser|station)(es|s)?$"
+            observed:
+              - excerpt: "pump"
+                count: 1
+                held: true
+          - inputIndex: 8
+            check: "matches /^[a-z]+$/"
+            provenance: "criterion"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^[a-z]+$"
+            observed:
+              - excerpt: "ball"
+                count: 1
+                held: true
+          - inputIndex: 8
+            check: "matches /^(ball|golfball)(es|s)?$/ (input 8)"
+            provenance: "input"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^(ball|golfball)(es|s)?$"
+            observed:
+              - excerpt: "ball"
+                count: 1
+                held: true
+          - inputIndex: 9
+            check: "matches /^[a-z]+$/"
+            provenance: "criterion"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^[a-z]+$"
+            observed:
+              - excerpt: "parachute"
+                count: 1
+                held: true
+          - inputIndex: 9
+            check: "matches /^(parachute|chute|canopy)(es|s)?$/ (input 9)"
+            provenance: "input"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^(parachute|chute|canopy)(es|s)?$"
+            observed:
+              - excerpt: "parachute"
+                count: 1
+                held: true
+          - inputIndex: 10
+            check: "matches /^[a-z]+$/"
+            provenance: "criterion"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^[a-z]+$"
+            observed:
+              - excerpt: "fish"
+                count: 1
+                held: true
+          - inputIndex: 10
+            check: "matches /^(fish|tench)(es|s)?$/ (input 10)"
+            provenance: "input"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^(fish|tench)(es|s)?$"
+            observed:
+              - excerpt: "fish"
+                count: 1
+                held: true
+          - inputIndex: 11
+            check: "matches /^[a-z]+$/"
+            provenance: "criterion"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^[a-z]+$"
+            observed:
+              - excerpt: "dog"
+                count: 1
+                held: true
+          - inputIndex: 11
+            check: "matches /^(dog|puppy|spaniel|springer)(es|s)?$/ (input 11)"
+            provenance: "input"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^(dog|puppy|spaniel|springer)(es|s)?$"
+            observed:
+              - excerpt: "dog"
+                count: 1
+                held: true
+          - inputIndex: 12
+            check: "matches /^[a-z]+$/"
+            provenance: "criterion"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^[a-z]+$"
+            observed:
+              - excerpt: "radio"
+                count: 1
+                held: true
+          - inputIndex: 12
+            check: "matches /^(radio|stereo|player|recorder|boombox|cassette|tape)(es|s)?$/ (input 12)"
+            provenance: "input"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^(radio|stereo|player|recorder|boombox|cassette|tape)(es|s)?$"
+            observed:
+              - excerpt: "radio"
+                count: 1
+                held: true
+          - inputIndex: 13
+            check: "matches /^[a-z]+$/"
+            provenance: "criterion"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^[a-z]+$"
+            observed:
+              - excerpt: "chainsaw"
+                count: 1
+                held: true
+          - inputIndex: 13
+            check: "matches /^(saw|chainsaw)(es|s)?$/ (input 13)"
+            provenance: "input"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^(saw|chainsaw)(es|s)?$"
+            observed:
+              - excerpt: "chainsaw"
+                count: 1
+                held: true
+          - inputIndex: 14
+            check: "matches /^[a-z]+$/"
+            provenance: "criterion"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^[a-z]+$"
+            observed:
+              - excerpt: "church"
+                count: 1
+                held: true
+          - inputIndex: 14
+            check: "matches /^(church|cathedral|chapel|building)(es|s)?$/ (input 14)"
+            provenance: "input"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^(church|cathedral|chapel|building)(es|s)?$"
+            observed:
+              - excerpt: "church"
+                count: 1
+                held: true
+          - inputIndex: 15
+            check: "matches /^[a-z]+$/"
+            provenance: "criterion"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^[a-z]+$"
+            observed:
+              - excerpt: "horn"
+                count: 1
+                held: true
+          - inputIndex: 15
+            check: "matches /^(horn|instrument)(es|s)?$/ (input 15)"
+            provenance: "input"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^(horn|instrument)(es|s)?$"
+            observed:
+              - excerpt: "horn"
+                count: 1
+                held: true
+          - inputIndex: 16
+            check: "matches /^[a-z]+$/"
+            provenance: "criterion"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^[a-z]+$"
+            observed:
+              - excerpt: "truck"
+                count: 1
+                held: true
+          - inputIndex: 16
+            check: "matches /^(truck|lorry|vehicle)(es|s)?$/ (input 16)"
+            provenance: "input"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^(truck|lorry|vehicle)(es|s)?$"
+            observed:
+              - excerpt: "truck"
+                count: 1
+                held: true
+          - inputIndex: 17
+            check: "matches /^[a-z]+$/"
+            provenance: "criterion"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^[a-z]+$"
+            observed:
+              - excerpt: "pump"
+                count: 1
+                held: true
+          - inputIndex: 17
+            check: "matches /^(pump|dispenser|station)(es|s)?$/ (input 17)"
+            provenance: "input"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^(pump|dispenser|station)(es|s)?$"
+            observed:
+              - excerpt: "pump"
+                count: 1
+                held: true
+          - inputIndex: 18
+            check: "matches /^[a-z]+$/"
+            provenance: "criterion"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^[a-z]+$"
+            observed:
+              - excerpt: "ball"
+                count: 1
+                held: true
+          - inputIndex: 18
+            check: "matches /^(ball|golfball)(es|s)?$/ (input 18)"
+            provenance: "input"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^(ball|golfball)(es|s)?$"
+            observed:
+              - excerpt: "ball"
+                count: 1
+                held: true
+          - inputIndex: 19
+            check: "matches /^[a-z]+$/"
+            provenance: "criterion"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^[a-z]+$"
+            observed:
+              - excerpt: "parachute"
+                count: 1
+                held: true
+          - inputIndex: 19
+            check: "matches /^(parachute|chute|canopy)(es|s)?$/ (input 19)"
+            provenance: "input"
+            optional: false
+            passed: 1
+            failed: 0
+            skipped: 0
+            observedFraction: 1.000000
+            form: "matches"
+            expected: "^(parachute|chute|canopy)(es|s)?$"
+            observed:
+              - excerpt: "parachute"
+                count: 1
+                held: true
+cost:
+  totalTimeMs: 16375
+  avgTimePerSampleMs: 819
+  totalTokens: 4245
+  avgTokensPerSample: 212
+latency:
+  basis: "passing-samples"
+  contributingSamples: 18
+  totalSamples: 20
+  p50Ms: 719
+  p90Ms: 1112
+  sortedPassingLatenciesMs:
+    - 539
+    - 565
+    - 590
+    - 590
+    - 592
+    - 661
+    - 694
+    - 708
+    - 719
+    - 741
+    - 766
+    - 812
+    - 822
+    - 879
+    - 915
+    - 1058
+    - 1112
+    - 1352
+resultProjection:
+  # ────── anchor:ac72368a ──────
+  "sample[0]":
+    inputIndex: 0
+    postconditions:
+      "matches /^[a-z]+$/": "passed"
+      "matches /^(fish|tench)(es|s)?$/ (input 0)": "passed"
+    executionTimeMs: 766
+    content: "fish"
+  # ────── anchor:d6b5915c ──────
+  "sample[1]":
+    inputIndex: 1
+    postconditions:
+      "matches /^[a-z]+$/": "passed"
+      "matches /^(dog|puppy|spaniel|springer)(es|s)?$/ (input 1)": "passed"
+    executionTimeMs: 708
+    content: "dog"
+  # ────── anchor:13113e08 ──────
+  "sample[2]":
+    inputIndex: 2
+    postconditions:
+      "matches /^[a-z]+$/": "passed"
+      "matches /^(radio|stereo|player|recorder|boombox|cassette|tape)(es|s)?$/ (input 2)": "passed"
+    executionTimeMs: 1058
+    content: "radio"
+  # ────── anchor:bb352f84 ──────
+  "sample[3]":
+    inputIndex: 3
+    postconditions:
+      "matches /^[a-z]+$/": "passed"
+      "matches /^(saw|chainsaw)(es|s)?$/ (input 3)": "failed"
+    executionTimeMs: 1471
+    content: "man"
+  # ────── anchor:e766f727 ──────
+  "sample[4]":
+    inputIndex: 4
+    postconditions:
+      "matches /^[a-z]+$/": "passed"
+      "matches /^(church|cathedral|chapel|building)(es|s)?$/ (input 4)": "passed"
+    executionTimeMs: 879
+    content: "church"
+  # ────── anchor:ce0c00d5 ──────
+  "sample[5]":
+    inputIndex: 5
+    postconditions:
+      "matches /^[a-z]+$/": "passed"
+      "matches /^(horn|instrument)(es|s)?$/ (input 5)": "failed"
+    executionTimeMs: 788
+    content: "trombone"
+  # ────── anchor:72bb1c48 ──────
+  "sample[6]":
+    inputIndex: 6
+    postconditions:
+      "matches /^[a-z]+$/": "passed"
+      "matches /^(truck|lorry|vehicle)(es|s)?$/ (input 6)": "passed"
+    executionTimeMs: 590
+    content: "truck"
+  # ────── anchor:08c843c9 ──────
+  "sample[7]":
+    inputIndex: 7
+    postconditions:
+      "matches /^[a-z]+$/": "passed"
+      "matches /^(pump|dispenser|station)(es|s)?$/ (input 7)": "passed"
+    executionTimeMs: 741
+    content: "pump"
+  # ────── anchor:ff715b03 ──────
+  "sample[8]":
+    inputIndex: 8
+    postconditions:
+      "matches /^[a-z]+$/": "passed"
+      "matches /^(ball|golfball)(es|s)?$/ (input 8)": "passed"
+    executionTimeMs: 719
+    content: "ball"
+  # ────── anchor:03c568d5 ──────
+  "sample[9]":
+    inputIndex: 9
+    postconditions:
+      "matches /^[a-z]+$/": "passed"
+      "matches /^(parachute|chute|canopy)(es|s)?$/ (input 9)": "passed"
+    executionTimeMs: 1352
+    content: "parachute"
+  # ────── anchor:49c5ea78 ──────
+  "sample[10]":
+    inputIndex: 10
+    postconditions:
+      "matches /^[a-z]+$/": "passed"
+      "matches /^(fish|tench)(es|s)?$/ (input 10)": "passed"
+    executionTimeMs: 1112
+    content: "fish"
+  # ────── anchor:309d7906 ──────
+  "sample[11]":
+    inputIndex: 11
+    postconditions:
+      "matches /^[a-z]+$/": "passed"
+      "matches /^(dog|puppy|spaniel|springer)(es|s)?$/ (input 11)": "passed"
+    executionTimeMs: 694
+    content: "dog"
+  # ────── anchor:3e61e68b ──────
+  "sample[12]":
+    inputIndex: 12
+    postconditions:
+      "matches /^[a-z]+$/": "passed"
+      "matches /^(radio|stereo|player|recorder|boombox|cassette|tape)(es|s)?$/ (input 12)": "passed"
+    executionTimeMs: 565
+    content: "radio"
+  # ────── anchor:18dd8a03 ──────
+  "sample[13]":
+    inputIndex: 13
+    postconditions:
+      "matches /^[a-z]+$/": "passed"
+      "matches /^(saw|chainsaw)(es|s)?$/ (input 13)": "passed"
+    executionTimeMs: 812
+    content: "chainsaw"
+  # ────── anchor:9e40c018 ──────
+  "sample[14]":
+    inputIndex: 14
+    postconditions:
+      "matches /^[a-z]+$/": "passed"
+      "matches /^(church|cathedral|chapel|building)(es|s)?$/ (input 14)": "passed"
+    executionTimeMs: 661
+    content: "church"
+  # ────── anchor:6c9f4df7 ──────
+  "sample[15]":
+    inputIndex: 15
+    postconditions:
+      "matches /^[a-z]+$/": "passed"
+      "matches /^(horn|instrument)(es|s)?$/ (input 15)": "passed"
+    executionTimeMs: 592
+    content: "horn"
+  # ────── anchor:c8c8d7f8 ──────
+  "sample[16]":
+    inputIndex: 16
+    postconditions:
+      "matches /^[a-z]+$/": "passed"
+      "matches /^(truck|lorry|vehicle)(es|s)?$/ (input 16)": "passed"
+    executionTimeMs: 590
+    content: "truck"
+  # ────── anchor:036e3cc1 ──────
+  "sample[17]":
+    inputIndex: 17
+    postconditions:
+      "matches /^[a-z]+$/": "passed"
+      "matches /^(pump|dispenser|station)(es|s)?$/ (input 17)": "passed"
+    executionTimeMs: 915
+    content: "pump"
+  # ────── anchor:3aed4a88 ──────
+  "sample[18]":
+    inputIndex: 18
+    postconditions:
+      "matches /^[a-z]+$/": "passed"
+      "matches /^(ball|golfball)(es|s)?$/ (input 18)": "passed"
+    executionTimeMs: 539
+    content: "ball"
+  # ────── anchor:f4becfcf ──────
+  "sample[19]":
+    inputIndex: 19
+    postconditions:
+      "matches /^[a-z]+$/": "passed"
+      "matches /^(parachute|chute|canopy)(es|s)?$/ (input 19)": "passed"
+    executionTimeMs: 822
+    content: "parachute"
